@@ -51,6 +51,19 @@ export const projects: readonly Project[] = [
     image: { src: "/projects/evenza.webp", alt: "Evenza event management platform interface", width: 1917, height: 872 },
   },
   {
+    slug: "quotacore",
+    title: "QuotaCore",
+    year: "2026",
+    category: "Usage metering & quota service",
+    summary:
+      "A backend service that meters usage and enforces shared account quotas alongside individual user limits.",
+    detail:
+      "PostgreSQL transactions and row locks keep quota checks atomic under concurrent requests. Idempotent retries prevent double counting, while account isolation, custom plans, and load tests protect correctness.",
+    technologies: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Docker", "Vitest", "Supertest"],
+    sourceUrl: "https://github.com/DanaHmeed/QuotaCore",
+    image: { src: "/projects/QuotaCore.png", alt: "QuotaCore usage metering: shared account quota and individual user limits", width: 1600, height: 1200 },
+  },
+  {
     slug: "critiq",
     title: "Critiq",
     year: "2026",
