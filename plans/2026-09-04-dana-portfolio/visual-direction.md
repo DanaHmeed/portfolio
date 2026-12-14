@@ -1,6 +1,6 @@
 # Visual direction — revised
 
-- Palette: deep neutral `#0D0E10`, raised neutral `#15171A`, high-contrast ink `#F1F2EE`, restrained acid-lime `#C8FF45`; independently tuned warm light theme.
+- Palette: deep neutral `#0D0E10`, raised neutral `#15171A`, high-contrast ink `#F1F2EE`, restrained acid-lime `#b30000`; independently tuned warm light theme.
 - Typography: Manrope for English, Noto Sans Arabic for Arabic, IBM Plex Mono for technical metadata. No display serif.
 - Spatial language: modern asymmetric grid with compact section rhythm and a technical system canvas.
 - Component language: full-width records, fine rules, square edges, technical labels, no generic cards.
