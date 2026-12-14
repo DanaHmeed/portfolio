@@ -184,3 +184,17 @@ html[dir=rtl] .contact-intro h1{letter-spacing:-.025em;line-height:1.2}
   .signal-path{stroke-dasharray:none!important;stroke-dashoffset:0!important}
   .project-record:hover .project-visual,.project-record:hover .project-visual img,.primary-link:hover,.primary-link:hover svg,.primary-link:active:not(:disabled),.project-links a:hover svg,.project-toggle:hover>span,.header-contact:active,.theme-switch:hover,.theme-switch:active,.capability-row li:hover .technology-mark,.footer-prompt>a:hover svg{transform:none}
 }
+#menu-trigger,.site-header nav .mobile-contact{display:none}
+.hero-system svg a text{fill:var(--ink);font-size:16px;letter-spacing:-.5px}
+.hero-system svg a:is(:hover,:focus-visible) text{font-weight:700;text-decoration:underline}
+.hero-system svg a:is(:hover,:focus-visible) circle{fill:var(--accent)}
+.hero-system .system-bottom{font-size:.8rem;color:var(--ink)}
+.stack-work{display:flex;gap:0 1em;flex-wrap:wrap;margin-top:.7rem}
+.stack-work a{display:inline-flex;align-items:center;min-height:44px;gap:.3em;text-decoration:underline;text-underline-offset:.35em;font-size:.88rem}
+@media(max-width:720px){
+.site-header{grid-template-columns:1fr auto auto;column-gap:1rem}
+#menu-trigger{display:block;min-height:44px;background:none;border:none;color:var(--ink);cursor:pointer}
+.site-header .header-contact{display:none}
+#portfolio-nav[data-open=true]{display:grid;position:absolute;top:100%;inset-inline:0;background:var(--bg);border-radius:0;padding:1rem;border-inline:none;backdrop-filter:none}
+.site-header nav .mobile-contact{display:block}
+}

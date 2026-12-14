@@ -14,14 +14,22 @@ export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState("");
+  const [menu, setMenu] = useState(false);
+  const arabic = locale === "ar";
   useEffect(() => {
     if (!isHome) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActiveSection(entry.target.id ? `#${entry.target.id}` : "");
-      }
-    }, { rootMargin: "-15% 0px -60% 0px", threshold: 0 });
-    document.querySelectorAll(".hero, #work, #capabilities, #about, footer").forEach((section) => observer.observe(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting)
+            setActiveSection(entry.target.id ? `#${entry.target.id}` : "");
+        }
+      },
+      { rootMargin: "-15% 0px -60% 0px", threshold: 0 },
+    );
+    document
+      .querySelectorAll(".hero, #work, #capabilities, #about, footer")
+      .forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [isHome]);
   const navigation = [
@@ -31,28 +39,106 @@ export function SiteHeader() {
   ] as const;
 
   return (
-    <header className="site-header">
-      <Link className="brand" href={isHome ? "#top" : "/"} aria-label={`${profile.name}, home`}>
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menu) {
+          setMenu(false);
+          document.getElementById("menu-trigger")?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+      }}
+    >
+      <Link
+        className="brand"
+        href={isHome ? "#top" : "/"}
+        onClick={() => setMenu(false)}
+        aria-label={`${profile.name}, ${arabic ? "الرئيسية" : "home"}`}
+      >
         <FoldIcon size={18} />
         <span>DANA / SE</span>
       </Link>
-      <nav aria-label="Primary navigation">
+      <button
+        id="menu-trigger"
+        aria-expanded={menu}
+        aria-controls="portfolio-nav"
+        onClick={() => setMenu(!menu)}
+      >
+        {arabic ? "القائمة" : "Menu"} {menu ? "−" : "+"}
+      </button>
+      <nav
+        id="portfolio-nav"
+        data-open={menu}
+        aria-label={arabic ? "التنقّل الرئيسي" : "Primary navigation"}
+      >
         {navigation.map((item) => (
-          <Link href={isHome ? item.href : `/${item.href}`} key={item.href} aria-current={isHome && activeSection === item.href ? "location" : undefined} onClick={() => setActiveSection(item.href)}>
+          <Link
+            href={isHome ? item.href : `/${item.href}`}
+            key={item.href}
+            aria-current={
+              isHome && activeSection === item.href ? "location" : undefined
+            }
+            onClick={() => {
+              setActiveSection(item.href);
+              setMenu(false);
+            }}
+          >
             {item.label}
           </Link>
         ))}
+        <Link
+          className="mobile-contact"
+          href="/contact"
+          onClick={() => setMenu(false)}
+        >
+          {copy.nav.contact}
+        </Link>
       </nav>
       <div className="header-tools">
-        <div className="language-switch" aria-label="Language">
-          <button className={locale === "en" ? "active" : ""} onClick={() => setLocale("en")} lang="en">EN</button>
+        <div
+          className="language-switch"
+          aria-label={arabic ? "اللغة" : "Language"}
+        >
+          <button
+            className={locale === "en" ? "active" : ""}
+            onClick={() => setLocale("en")}
+            lang="en"
+          >
+            EN
+          </button>
           <span>/</span>
-          <button className={locale === "ar" ? "active" : ""} onClick={() => setLocale("ar")} lang="ar">AR</button>
+          <button
+            className={locale === "ar" ? "active" : ""}
+            onClick={() => setLocale("ar")}
+            lang="ar"
+          >
+            AR
+          </button>
         </div>
-        <button className="theme-switch" onClick={toggleTheme} aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}>
+        <button
+          className="theme-switch"
+          onClick={toggleTheme}
+          aria-label={
+            theme === "dark"
+              ? arabic
+                ? "المظهر الفاتح"
+                : "Use light theme"
+              : arabic
+                ? "المظهر الداكن"
+                : "Use dark theme"
+          }
+        >
           <ThemeIcon isLight={theme === "dark"} size={18} />
         </button>
-        <Link className="header-contact" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>{copy.nav.contact}</Link>
+        <Link
+          className="header-contact"
+          href="/contact"
+          aria-current={pathname === "/contact" ? "page" : undefined}
+        >
+          {copy.nav.contact}
+        </Link>
       </div>
     </header>
   );

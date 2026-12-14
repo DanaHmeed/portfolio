@@ -22,7 +22,7 @@ export function Reveal({ children, className, delay = 0, variant = "rise", as = 
   return (
     <Component
       className={`reveal ${className ?? ""}`}
-      initial={reduceMotion ? false : offset}
+      initial={offset}
       animate={reduceMotion ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, amount: "some", margin: "0px 0px -24px 0px" }}

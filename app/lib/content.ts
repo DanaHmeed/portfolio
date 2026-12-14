@@ -69,11 +69,11 @@ export const projects: readonly Project[] = [
     year: "2026",
     category: "Collaborative code review",
     summary:
-      "A focused environment for developers to review code together in real time.",
+      "A focused environment for developers to review code together.",
     detail:
-      "Live review threads and collaborative feedback are organized inside a quiet editorial interface built to keep technical discussion fast and legible.",
+      "Line-specific review comments and collaborative feedback are organized inside a quiet editorial interface built to keep technical discussion fast and legible.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Express"],
-    sourceUrl: "https://github.com/DanaHmeed/Critiq",
+    sourceUrl: "https://github.com/DanaHmeed/Critiq-Peer-Code-Review-Platform",
     liveUrl: "https://critiq-rho.vercel.app/",
     image: { src: "/projects/critiq.webp", alt: "Critiq collaborative code review interface", width: 1446, height: 1087 },
   },
@@ -87,6 +87,7 @@ export const projects: readonly Project[] = [
     detail:
       "Built through Boot.dev's AI Agent project, with function calling, file-system operations, an iterative agent execution loop, and safety boundaries for tool access. Prompt engineering and environment-based API configuration support automated code analysis.",
     technologies: ["Python", "LLM integration", "AI agents", "Tool calling", "Prompt engineering", "CLI development"],
+    sourceUrl: "https://github.com/DanaHmeed/agentic-code-assistant",
     image: { src: "/projects/ai-coding-agent.svg", alt: "AI Coding Agent placeholder: file inspection, LLM reasoning, and predefined tools", width: 1440, height: 1080 },
   },
   {
@@ -123,14 +124,14 @@ export const projects: readonly Project[] = [
     summary:
       "An analytical pipeline for identifying attrition patterns and classifying employee risk.",
     detail:
-      "Exploratory analysis, clustering, class balancing, and multiple supervised models are combined into a reproducible workflow; Gradient Boosting produced the strongest result in the project comparison.",
+      "Exploratory analysis, clustering, class balancing, and multiple supervised models are combined into a reproducible workflow; Random Forest produced the strongest result in the project comparison.",
     technologies: [
       "Python",
       "Pandas",
       "Scikit-learn",
       "K-Means",
       "SMOTE",
-      "Gradient Boosting",
+      "Random Forest",
     ],
     sourceUrl: "https://github.com/DanaHmeed/Predicting-Employee-Turnover",
     image: { src: "/projects/turnover-analytics.webp", alt: "Employee turnover analytics visualizations", width: 1536, height: 1024 },
