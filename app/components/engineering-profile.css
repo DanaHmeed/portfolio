@@ -1,0 +1,208 @@
+.capabilities,
+.about {
+  --skill-red: #ee5148;
+  scroll-margin-top: var(--header);
+}
+[data-theme="light"] :is(.capabilities, .about) {
+  --skill-red: #b30000;
+}
+.capabilities {
+  background: var(--surface);
+}
+.capabilities .section-intro {
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+.discipline {
+  border-bottom: 1px solid var(--line);
+  --symbol: clamp(2rem, 3.4vw, 3.5rem);
+  --space: clamp(1rem, 3vw, 3.25rem);
+}
+.discipline:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.discipline summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--symbol) 1fr 1.6fr 2rem;
+  gap: var(--space);
+  padding: clamp(1.4rem, 2.4vw, 2.75rem) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.discipline summary::-webkit-details-marker {
+  display: none;
+}
+.discipline summary:focus-visible {
+  outline: 2px solid var(--skill-red);
+  outline-offset: 4px;
+}
+.discipline summary svg {
+  width: 100%;
+  transition: transform 0.3s var(--ease);
+}
+.discipline strong {
+  font-size: clamp(1.5rem, 2.45vw, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.tools {
+  font:
+    500 clamp(0.86rem, 1.1vw, 1.2rem)/1.9 var(--font-mono),
+    monospace;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.tools span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.tools span:not(:last-child):after {
+  content: "/";
+  margin-inline: 0.8em;
+  color: color-mix(in srgb, var(--muted) 55%, var(--surface));
+}
+.expand-skill {
+  font: 300 2rem/1 var(--font-body);
+  text-align: center;
+  transition: transform 0.32s var(--ease);
+}
+.discipline[open] .expand-skill {
+  transform: rotate(45deg);
+}
+.discipline[open] .expand-skill,
+.discipline summary:hover .expand-skill {
+  color: var(--skill-red);
+}
+.discipline summary:hover svg {
+  transform: translateY(-3px);
+}
+.discipline p {
+  margin-inline-start: calc(var(--symbol) + var(--space));
+  max-width: 68ch;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.7;
+  padding-bottom: 2rem;
+  animation: skill-open 0.33s var(--ease);
+}
+@keyframes skill-open {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.about {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 9%;
+  align-items: center;
+}
+.biography > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font: 500 0.85rem var(--font-mono);
+  color: var(--muted);
+}
+.biography > span:before {
+  content: "";
+  width: 2.5rem;
+  height: 2px;
+  background: var(--skill-red);
+}
+.biography h2 {
+  font-size: clamp(3rem, 6.1vw, 7.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  margin: 0.4em 0;
+  font-weight: 600;
+}
+.biography em {
+  color: var(--skill-red);
+  font-style: normal;
+}
+.biography p {
+  font-size: clamp(1.1rem, 1.6vw, 1.9rem);
+  line-height: 1.5;
+  max-width: 48ch;
+}
+.biography p + p {
+  margin-top: 1.2em;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.3rem);
+  max-width: 58ch;
+  line-height: 1.7;
+}
+.biography a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  min-height: 44px;
+  margin-top: 1.5em;
+}
+.biography a:hover {
+  color: var(--skill-red);
+}
+.stitchwork {
+  width: 100%;
+  max-width: 470px;
+  justify-self: center;
+}
+[dir="rtl"] .tools {
+  text-align: right;
+}
+[dir="rtl"] :is(.discipline strong, .biography h2, .biography > span) {
+  font-family: var(--font-arabic);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+@media (max-width: 900px) {
+  .about {
+    gap: 5%;
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .discipline summary {
+    grid-template-columns: var(--symbol) 1fr 2rem;
+    gap: 0.6rem 1rem;
+  }
+  .tools {
+    grid-column: 2/-1;
+  }
+  .expand-skill {
+    grid-area: 1/3;
+  }
+  .discipline p {
+    margin-inline-start: calc(var(--symbol) + 1rem);
+  }
+}
+@media (max-width: 680px) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 2.7rem;
+  }
+  .biography h2 {
+    font-size: clamp(2.7rem, 11vw, 4rem);
+  }
+  .stitchwork {
+    max-width: 270px;
+  }
+  .tools {
+    grid-column: 1/-1;
+    font-size: 0.8rem;
+    text-wrap: pretty;
+  }
+  .discipline p {
+    margin: 0;
+    font-size: 0.96rem;
+    padding-bottom: 1.4rem;
+  }
+  .discipline strong {
+    font-size: 1.36rem;
+  }
+}

@@ -22,7 +22,7 @@ export const profile = {
   introduction:
     "I design and engineer dependable web products—from typed interfaces to data-rich systems and AI-assisted workflows.",
   about:
-    "With two years across front-end and full-stack development, I turn product ideas into structured, responsive software. I care about readable systems, fast interfaces, and the small interaction details that make complex products feel straightforward.",
+    "I’m a software engineer based in Palestine. Over the past two years, I’ve worked across front-end and full-stack development, following features from the first screen to the database.",
 } as const;
 
 export const projects: readonly Project[] = [
@@ -140,21 +140,23 @@ export const projects: readonly Project[] = [
 
 export const capabilityGroups = [
   {
-    title: "Product interfaces",
-    description:
-      "Responsive application surfaces, reusable UI systems, accessible states, and clear information hierarchy.",
-    tools: ["React", "Next.js", "Angular", "TypeScript", "Tailwind CSS"],
+    title: "Interfaces",
+    description: "I build reusable components and design the states around them. If a form fails, I keep the draft, explain what went wrong and move focus to the first field that needs attention.",
+    tools: ["TypeScript", "React", "Next.js", "Angular", "Tailwind CSS", "Java Swing"],
   },
   {
-    title: "Services & data",
-    description:
-      "Typed APIs, authentication, relational data models, and maintainable server-side application logic.",
-    tools: ["Node.js", "NestJS", "PostgreSQL", "MySQL", "Prisma", "SQL"],
+    title: "Backend & APIs",
+    description: "I define what a request can change, who can make it and how retries should behave. A repeated request with the same ID can return the original decision without charging twice.",
+    tools: ["Node.js", "Express", "NestJS", "Clerk", "Stripe", "Vitest"],
   },
   {
-    title: "Applied intelligence",
-    description:
-      "Practical AI integrations and data workflows introduced where they make a product more useful—not noisier.",
-    tools: ["Python", "Scikit-learn", "Pandas", "Groq", "LLaMA"],
+    title: "Databases",
+    description: "I model relationships and decide which updates need to happen together. When two requests compete for the same balance, a transaction and a row lock keep the counters consistent.",
+    tools: ["PostgreSQL", "MySQL", "SQLite", "SQL", "Prisma", "Drizzle ORM"],
+  },
+  {
+    title: "Data & AI",
+    description: "I use Python to explore data and compare models. When one outcome is rare, I look at precision and recall together to see which cases a model misses and how often it raises a false alarm.",
+    tools: ["Python", "Pandas", "Scikit-learn", "OpenAI SDK", "Groq", "LLaMA"],
   },
 ] as const;
