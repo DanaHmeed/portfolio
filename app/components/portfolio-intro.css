@@ -1,0 +1,163 @@
+﻿html[data-intro] { overflow: hidden; scrollbar-gutter: stable; }
+#portfolio-intro { display: none; }
+#portfolio-intro::backdrop { background: transparent; }
+[data-intro] #portfolio-intro {
+  --signal: #dc302d;
+  --wine: #521316;
+  --wash: #64101680;
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  animation: intro-exit 760ms 2640ms cubic-bezier(.76,0,.2,1) forwards;
+}
+#portfolio-intro :is(svg,.signature) { grid-area: 1/1; }
+#portfolio-intro [lang=ar] { font-family: var(--font-arabic), sans-serif; }
+html[lang=en] #portfolio-intro [lang=ar], html[lang=ar] #portfolio-intro [lang=en] { display: none; }
+#portfolio-intro button {
+  position: absolute;
+  inset-inline-end: 4vw;
+  bottom: max(3vh,env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 12px;
+  font: 13px var(--font-mono), monospace;
+  color: var(--muted);
+  cursor: pointer;
+}
+#portfolio-intro button:hover { color: var(--ink); }
+[data-intro] .hero-copy.page-enter { animation: page-enter var(--motion-reveal) var(--ease) both, hero-arrive 740ms 2660ms both; }
+@keyframes hero-arrive { from { translate: 0 36px; } to { translate: none; } }
+
+[data-theme=light][data-intro] #portfolio-intro {
+  --signal: #ad1419;
+  --wine: #78191c;
+  --wash: #b42c261f;
+}
+#portfolio-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 18% 82%, transparent);
+  background: linear-gradient(159deg, transparent 32%, var(--wash) 49.9%, transparent 50%),
+              linear-gradient(339deg, transparent 32%, var(--wash) 49.9%, transparent 50%);
+  animation: intro-light 3.25s both;
+}
+#portfolio-intro svg {
+  position: relative;
+  direction: ltr;
+  width: min(98vw, 85vh, 660px);
+  fill: none;
+  stroke: var(--muted);
+  animation: intro-fold 360ms 1570ms cubic-bezier(.7,0,.25,1) forwards;
+}
+#portfolio-intro .axis, #portfolio-intro .plate {
+  stroke-dasharray: 1;
+  animation: intro-draw 480ms 180ms both;
+}
+#portfolio-intro .tier {
+  --pulse: calc(550ms + var(--i) * 230ms);
+  --start: calc(390ms + var(--i) * 135ms);
+  transform: translateY(var(--y));
+  animation: intro-separate 540ms var(--start) var(--ease) both;
+}
+#portfolio-intro .plate {
+  fill: var(--surface);
+  animation: intro-draw 420ms var(--start) both, intro-color 520ms var(--pulse) both;
+}
+#portfolio-intro .rim {
+  stroke: none;
+  fill: var(--signal);
+  animation: intro-edge 290ms var(--pulse) both;
+}
+#portfolio-intro .trace {
+  stroke-width: 3.6;
+  animation: intro-activate 280ms var(--pulse) both;
+}
+#portfolio-intro text { stroke: none; fill: var(--ink); font: 15px var(--font-mono), monospace; }
+#portfolio-intro .packet {
+  fill: var(--signal);
+  stroke: none;
+  animation: intro-transfer 1640ms ease-in-out both;
+}
+#portfolio-intro .signature {
+  position: relative;
+  text-align: center;
+  font: 600 min(14vw, 19vh, 148px)/1.16 var(--font-body), sans-serif;
+  letter-spacing: -.062em;
+  word-spacing: .07em;
+  animation: intro-withdraw 430ms 2610ms ease-in both;
+}
+.signature::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  background: var(--signal);
+  animation: intro-seam 980ms 1680ms both;
+}
+.signature div { overflow: hidden; padding-inline: .08em; }
+.signature div:first-child span { display: inline-block; animation: intro-lift 530ms 1810ms var(--ease) both; }
+.signature div:first-child span + span { animation-delay: 1890ms; }
+.signature div:first-child span + span::after {
+  content: "";
+  display: inline-block;
+  width: .115em;
+  height: .115em;
+  margin-left: .065em;
+  background: var(--signal);
+}
+.signature div:last-child {
+  font: 500 clamp(13px,1.3vw,20px)/2 var(--font-mono), monospace;
+  letter-spacing: .055em;
+  color: var(--muted);
+  margin-top: .7em;
+  animation: intro-drop 390ms 1920ms var(--ease) both;
+}
+@keyframes intro-light {
+  0%,9% { opacity: 0; transform: scaleY(.15); }
+  43% { opacity: .85; transform: scaleY(1); }
+  58% { opacity: .45; transform: scaleY(.12); }
+  78%,100% { opacity: .58; transform: scaleY(1); }
+}
+@keyframes intro-color {
+  0% { fill: var(--surface); }
+  25%,45% { fill: #b51419; stroke: #f27265; }
+  100% { fill: var(--wine); stroke: var(--signal); }
+}
+@keyframes intro-edge { from { fill: var(--line); } }
+@keyframes intro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-separate { from { opacity: 0; transform: translateY(0) scale(.45); } }
+@keyframes intro-activate {
+  from { stroke: var(--line); }
+  38%,100% { stroke: #fff7ed; }
+}
+@keyframes intro-transfer {
+  0%,4% { transform: scale(0); }
+  14% { transform: scale(1.2); }
+  40% { transform: translateY(-114px); }
+  54% { transform: translateY(-38px); }
+  68% { transform: translateY(38px); }
+  82% { transform: translateY(114px); }
+  100% { transform: translateY(0); }
+}
+@keyframes intro-fold { to { transform: scaleY(0); opacity: 0; } }
+@keyframes intro-seam {
+  0% { transform: scaleX(0); }
+  32% { transform: scaleX(1); }
+  65%,100% { top: calc(100% - clamp(30px,3vw,46px)); transform: scaleX(.16); }
+}
+@keyframes intro-lift { from { transform: translateY(110%); color: var(--signal); } 85% { color: var(--ink); } }
+@keyframes intro-drop { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes intro-withdraw { to { transform: translateY(-18vh); } }
+@keyframes intro-exit { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }

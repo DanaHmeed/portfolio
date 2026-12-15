@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Chakra_Petch, IBM_Plex_Mono, Manrope, Noto_Sans_Arabic } from "next/font/google";
 import type { ReactNode } from "react";
-import { SmoothScroll } from "@/app/components/smooth-scroll";
 import { PreferencesProvider } from "@/app/components/preferences-provider";
-import SplashCursor from "./components/splash-cursor";
+import { PortfolioIntro } from "./components/portfolio-intro";
+import { introBootstrap } from "./intro-bootstrap";
 import "./globals.css";
 
 const bodyFont = Manrope({
@@ -48,10 +48,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: `try{const t=localStorage.getItem('portfolio-theme');if(t==='light')document.documentElement.dataset.theme='light';const l=localStorage.getItem('portfolio-locale');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}` }} />
       </head>
       <body className={`${bodyFont.variable} ${monoFont.variable} ${arabicFont.variable} ${navFont.variable}`}>
-        <PreferencesProvider><SmoothScroll>{children}</SmoothScroll><SplashCursor /></PreferencesProvider>
+        <PreferencesProvider><PortfolioIntro>{children}</PortfolioIntro></PreferencesProvider>
       </body>
     </html>
   );
