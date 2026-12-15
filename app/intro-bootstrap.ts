@@ -1,4 +1,4 @@
-﻿// Decide before first paint. Dismissal and the watchdog also work before hydration.
+// Decide before first paint. Dismissal and the watchdog also work before hydration.
 export const introBootstrap = `(() => {
   try {
     if (sessionStorage.getItem('portfolio-intro')) return;
@@ -14,7 +14,7 @@ export const introBootstrap = `(() => {
       delete root.dataset.intro;
       window.dispatchEvent(new Event('intro-end'));
     }
-    const timer = setTimeout(finish, 4500);
+    const timer = setTimeout(finish, 6500);
     for (const event of ['pagehide','hashchange','popstate'])
       window.addEventListener(event,finish,options);
     motion.addEventListener('change',finish,options);

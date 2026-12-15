@@ -1,4 +1,4 @@
-﻿html[data-intro] { overflow: hidden; scrollbar-gutter: stable; }
+html[data-intro] { overflow: hidden; scrollbar-gutter: stable; }
 #portfolio-intro { display: none; }
 #portfolio-intro::backdrop { background: transparent; }
 [data-intro] #portfolio-intro {
@@ -20,7 +20,7 @@
   overflow: hidden;
   background: var(--bg);
   color: var(--ink);
-  animation: intro-exit 760ms 2640ms cubic-bezier(.76,0,.2,1) forwards;
+  animation: intro-exit 760ms 4640ms cubic-bezier(.76,0,.2,1) forwards;
 }
 #portfolio-intro :is(svg,.signature) { grid-area: 1/1; }
 #portfolio-intro [lang=ar] { font-family: var(--font-arabic), sans-serif; }
@@ -36,7 +36,7 @@ html[lang=en] #portfolio-intro [lang=ar], html[lang=ar] #portfolio-intro [lang=e
   cursor: pointer;
 }
 #portfolio-intro button:hover { color: var(--ink); }
-[data-intro] .hero-copy.page-enter { animation: page-enter var(--motion-reveal) var(--ease) both, hero-arrive 740ms 2660ms both; }
+[data-intro] .hero-copy.page-enter { animation: page-enter var(--motion-reveal) var(--ease) both, hero-arrive 740ms 4660ms both; }
 @keyframes hero-arrive { from { translate: 0 36px; } to { translate: none; } }
 
 [data-theme=light][data-intro] #portfolio-intro {
@@ -59,7 +59,7 @@ html[lang=en] #portfolio-intro [lang=ar], html[lang=ar] #portfolio-intro [lang=e
   width: min(98vw, 85vh, 660px);
   fill: none;
   stroke: var(--muted);
-  animation: intro-fold 360ms 1570ms cubic-bezier(.7,0,.25,1) forwards;
+  animation: intro-fold 360ms 3570ms cubic-bezier(.7,0,.25,1) forwards;
 }
 #portfolio-intro .axis, #portfolio-intro .plate {
   stroke-dasharray: 1;
@@ -96,7 +96,7 @@ html[lang=en] #portfolio-intro [lang=ar], html[lang=ar] #portfolio-intro [lang=e
   font: 600 min(14vw, 19vh, 148px)/1.16 var(--font-body), sans-serif;
   letter-spacing: -.062em;
   word-spacing: .07em;
-  animation: intro-withdraw 430ms 2610ms ease-in both;
+  animation: intro-withdraw 430ms 4610ms ease-in both;
 }
 .signature::after {
   content: "";
@@ -104,11 +104,11 @@ html[lang=en] #portfolio-intro [lang=ar], html[lang=ar] #portfolio-intro [lang=e
   inset: 50% 0 auto;
   height: 3px;
   background: var(--signal);
-  animation: intro-seam 980ms 1680ms both;
+  animation: intro-seam 980ms 3680ms both;
 }
 .signature div { overflow: hidden; padding-inline: .08em; }
-.signature div:first-child span { display: inline-block; animation: intro-lift 530ms 1810ms var(--ease) both; }
-.signature div:first-child span + span { animation-delay: 1890ms; }
+.signature div:first-child span { display: inline-block; animation: intro-lift 530ms 3810ms var(--ease) both; }
+.signature div:first-child span + span { animation-delay: 3890ms; }
 .signature div:first-child span + span::after {
   content: "";
   display: inline-block;
@@ -122,7 +122,7 @@ html[lang=en] #portfolio-intro [lang=ar], html[lang=ar] #portfolio-intro [lang=e
   letter-spacing: .055em;
   color: var(--muted);
   margin-top: .7em;
-  animation: intro-drop 390ms 1920ms var(--ease) both;
+  animation: intro-drop 390ms 3920ms var(--ease) both;
 }
 @keyframes intro-light {
   0%,9% { opacity: 0; transform: scaleY(.15); }
