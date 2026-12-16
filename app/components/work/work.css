@@ -43,9 +43,6 @@
 .chapter section {
   scroll-margin-top: calc(var(--header) + 20px);
 }
-body:has(.chapter:hover) .splash-cursor {
-  opacity: 0.08;
-}
 .chapter :focus-visible,
 .work-index a:focus-visible {
   outline: 2px solid currentColor;

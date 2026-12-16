@@ -296,9 +296,6 @@
   z-index: 55;
   pointer-events: none;
 }
-body:has(.correspondence:hover) .splash-cursor {
-  opacity: 0.15;
-}
 [dir="rtl"] .address h1 {
   font-size: clamp(3.4rem, 6.5vw, 7rem);
   line-height: 1.25;

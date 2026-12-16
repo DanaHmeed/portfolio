@@ -334,15 +334,19 @@ export default function SplashCursor(props: SplashCursorProps) {
   const { theme } = usePreferences();
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
-    const media = matchMedia(
-      "(min-width: 721px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
+    const media = matchMedia("(prefers-reduced-motion: no-preference)");
     const update = () => setEnabled(media.matches);
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  return enabled ? <FluidCanvas theme={theme} {...props} /> : null;
+  return enabled ? (
+    <FluidCanvas
+      theme={theme}
+      quality={matchMedia("(pointer: coarse)").matches ? "low" : "medium"}
+      {...props}
+    />
+  ) : null;
 }
 
 function FluidCanvas({
@@ -1256,6 +1260,19 @@ function FluidCanvas({
     const onPointerDown = (event: PointerEvent) => {
       if (event.pointerType !== "touch") press(event.clientX, event.clientY);
     };
+    // Touch events continue after native scrolling cancels pointer events.
+    const onTouch = (event: TouchEvent) => {
+      for (const touch of Array.from(event.changedTouches)) {
+        const id = `touch-${touch.identifier}`;
+        if (event.type === "touchend" || event.type === "touchcancel") {
+          pointers.delete(id);
+          continue;
+        }
+        track(id, touch.clientX, touch.clientY);
+        if (event.type === "touchstart") press(touch.clientX, touch.clientY);
+      }
+    };
+    const touchEvents = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
     let previousScroll = window.scrollY;
     let scrollDelta = 0;
     const onScroll = () => {
@@ -1267,9 +1284,8 @@ function FluidCanvas({
     };
     const onLeave = () => {
       scrollDelta = 0;
-      pointers.forEach((pointer) => {
-        pointer.ready = false;
-      });
+      const mouse = pointers.get("mouse");
+      if (mouse) mouse.ready = false;
     };
     const onLost = (event: Event) => {
       event.preventDefault();
@@ -1279,6 +1295,8 @@ function FluidCanvas({
     };
     const onRestored = () => setGeneration((value) => value + 1);
 
+    for (const type of touchEvents)
+      window.addEventListener(type, onTouch, { passive: true, capture: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
@@ -1290,6 +1308,8 @@ function FluidCanvas({
       if (disposed) return;
       disposed = true;
       cancelAnimationFrame(raf);
+      for (const type of touchEvents)
+        window.removeEventListener(type, onTouch, true);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);

@@ -8,9 +8,6 @@
 [data-theme="light"] .ez {
   --signal: var(--red);
 }
-body:has(.ez:hover) .splash-cursor {
-  opacity: 0.09;
-}
 .ez-layout,
 .ez-notes {
   display: grid;
